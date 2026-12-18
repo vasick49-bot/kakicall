@@ -1,8 +1,15 @@
 [workspace]
-members = ["crates/smoke"]
+members = ["apps/desktop/src-tauri", "crates/smoke"]
 resolver = "2"
 
 [workspace.package]
 edition = "2021"
 rust-version = "1.75"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
 
