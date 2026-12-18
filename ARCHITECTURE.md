@@ -47,3 +47,11 @@
 - remote audio/video playback;
 - прекращение stream и peer connections.
 
+Manual two-computer signaling в `apps/desktop` проверяет:
+
+- создание offer на компьютере A;
+- передачу offer/answer через copy/paste;
+- gathering ICE-кандидатов в SDP;
+- применение answer на компьютере A;
+- передачу media stream между двумя desktop process.
+

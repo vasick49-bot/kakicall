@@ -16,6 +16,10 @@ const remoteVideoElement =
   document.querySelector<HTMLVideoElement>("#webrtc-remote-video");
 const remoteAudioElement =
   document.querySelector<HTMLAudioElement>("#webrtc-remote-audio");
+const offerSdpElement =
+  document.querySelector<HTMLTextAreaElement>("#manual-offer-sdp");
+const answerSdpElement =
+  document.querySelector<HTMLTextAreaElement>("#manual-answer-sdp");
 
 function setStatus(message: string): void {
   if (statusElement) {
@@ -132,7 +136,7 @@ function waitForPeerConnection(peer: RTCPeerConnection): Promise<void> {
     const timeout = window.setTimeout(() => {
       peer.removeEventListener("connectionstatechange", checkState);
       reject(new Error("WebRTC connection timeout"));
-    }, 15_000);
+    }, 30_000);
 
     const checkState = (): void => {
       if (peer.connectionState === "connected") {
@@ -152,6 +156,179 @@ function waitForPeerConnection(peer: RTCPeerConnection): Promise<void> {
     peer.addEventListener("connectionstatechange", checkState);
     checkState();
   });
+}
+
+function waitForIceGathering(peer: RTCPeerConnection): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const timeout = window.setTimeout(() => {
+      peer.removeEventListener("icegatheringstatechange", checkState);
+      reject(new Error("ICE gathering timeout"));
+    }, 15_000);
+
+    const checkState = (): void => {
+      if (peer.iceGatheringState === "complete") {
+        window.clearTimeout(timeout);
+        peer.removeEventListener("icegatheringstatechange", checkState);
+        resolve();
+      }
+    };
+
+    peer.addEventListener("icegatheringstatechange", checkState);
+    checkState();
+  });
+}
+
+function attachRemoteStream(peer: RTCPeerConnection): MediaStream {
+  const remoteStream = new MediaStream();
+
+  peer.addEventListener("track", (event) => {
+    const tracks = event.streams[0]?.getTracks() ?? [event.track];
+    tracks.forEach((track) => {
+      if (!remoteStream.getTracks().includes(track)) {
+        remoteStream.addTrack(track);
+      }
+    });
+
+    if (remoteVideoElement) {
+      remoteVideoElement.srcObject = remoteStream;
+      void remoteVideoElement.play().catch(() => undefined);
+    }
+    if (remoteAudioElement) {
+      remoteAudioElement.srcObject = remoteStream;
+    }
+  });
+
+  return remoteStream;
+}
+
+async function createManualOffer(kind: "microphone" | "screen"): Promise<void> {
+  stopAllMedia();
+  setWebRtcStatus(`Creating ${kind} offer...`);
+
+  try {
+    const stream =
+      kind === "microphone"
+        ? await navigator.mediaDevices.getUserMedia({
+            audio: true,
+            video: false,
+          })
+        : await navigator.mediaDevices.getDisplayMedia({
+            audio: true,
+            video: true,
+          });
+
+    webRtcStream = stream;
+    if (videoElement) {
+      videoElement.srcObject = stream;
+      await videoElement.play().catch(() => undefined);
+    }
+
+    const peer = createPeerConnection();
+    webRtcPeers = [peer];
+    attachRemoteStream(peer);
+    stream.getTracks().forEach((track) => peer.addTrack(track, stream));
+
+    const offer = await peer.createOffer();
+    await peer.setLocalDescription(offer);
+    await waitForIceGathering(peer);
+
+    const sdp = peer.localDescription?.sdp;
+    if (!sdp || !offerSdpElement) {
+      throw new Error("Offer SDP is unavailable");
+    }
+    offerSdpElement.value = sdp;
+    setWebRtcStatus(
+      "Offer ready. Copy it to the other computer, then paste the answer here.",
+    );
+  } catch (error) {
+    const detail =
+      error instanceof Error
+        ? `${error.name}: ${error.message}`
+        : String(error);
+    setWebRtcStatus(`Offer creation failed\n${detail}`);
+  }
+}
+
+async function acceptManualOffer(): Promise<void> {
+  stopAllMedia();
+  setWebRtcStatus("Accepting offer...");
+
+  try {
+    const sdp = offerSdpElement?.value.trim();
+    if (!sdp) {
+      throw new Error("Paste the remote offer SDP first");
+    }
+
+    const peer = createPeerConnection();
+    webRtcPeers = [peer];
+    attachRemoteStream(peer);
+
+    await peer.setRemoteDescription({ type: "offer", sdp });
+    const answer = await peer.createAnswer();
+    await peer.setLocalDescription(answer);
+    await waitForIceGathering(peer);
+
+    const answerSdp = peer.localDescription?.sdp;
+    if (!answerSdp || !answerSdpElement) {
+      throw new Error("Answer SDP is unavailable");
+    }
+    answerSdpElement.value = answerSdp;
+    setWebRtcStatus(
+      "Answer ready. Copy it to the offer computer. Waiting for connection...",
+    );
+    await waitForPeerConnection(peer);
+    setWebRtcStatus("WebRTC peer connected");
+  } catch (error) {
+    const detail =
+      error instanceof Error
+        ? `${error.name}: ${error.message}`
+        : String(error);
+    setWebRtcStatus(`Offer acceptance failed\n${detail}`);
+  }
+}
+
+async function applyManualAnswer(): Promise<void> {
+  setWebRtcStatus("Applying answer...");
+
+  try {
+    const sdp = answerSdpElement?.value.trim();
+    if (!sdp) {
+      throw new Error("Paste the remote answer SDP first");
+    }
+    const peer = webRtcPeers[0];
+    if (!peer) {
+      throw new Error("Create an offer first");
+    }
+
+    await peer.setRemoteDescription({ type: "answer", sdp });
+    setWebRtcStatus("Answer applied. Waiting for connection...");
+    await waitForPeerConnection(peer);
+    setWebRtcStatus("WebRTC peer connected");
+  } catch (error) {
+    const detail =
+      error instanceof Error
+        ? `${error.name}: ${error.message}`
+        : String(error);
+    setWebRtcStatus(`Answer application failed\n${detail}`);
+  }
+}
+
+async function copySdp(element: HTMLTextAreaElement | null): Promise<void> {
+  if (!element?.value) {
+    setWebRtcStatus("SDP is empty");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(element.value);
+    setWebRtcStatus("SDP copied to clipboard");
+  } catch (error) {
+    const detail =
+      error instanceof Error
+        ? `${error.name}: ${error.message}`
+        : String(error);
+    setWebRtcStatus(`Clipboard copy failed\n${detail}`);
+  }
 }
 
 async function startWebRtcLoopback(
@@ -285,6 +462,38 @@ document.querySelector("#play-webrtc")?.addEventListener("click", () => {
           ? `${error.name}: ${error.message}`
           : String(error);
       setWebRtcStatus(`Remote audio playback failed\n${detail}`);
+    });
+
+    document
+      .querySelector("#manual-offer-microphone")
+      ?.addEventListener("click", () => {
+        void createManualOffer("microphone");
+      });
+
+    document
+      .querySelector("#manual-offer-screen")
+      ?.addEventListener("click", () => {
+        void createManualOffer("screen");
+      });
+
+    document
+      .querySelector("#manual-accept-offer")
+      ?.addEventListener("click", () => {
+        void acceptManualOffer();
+      });
+
+    document
+      .querySelector("#manual-apply-answer")
+      ?.addEventListener("click", () => {
+        void applyManualAnswer();
+      });
+
+    document.querySelector("#manual-copy-offer")?.addEventListener("click", () => {
+      void copySdp(offerSdpElement);
+    });
+
+    document.querySelector("#manual-copy-answer")?.addEventListener("click", () => {
+      void copySdp(answerSdpElement);
     });
   }
 });

@@ -49,6 +49,35 @@
         ></video>
         <audio id="webrtc-remote-audio" autoplay></audio>
       </section>
+
+      <section class="webrtc-section">
+        <h2>WebRTC между двумя компьютерами</h2>
+        <p>
+          На компьютере A создайте offer. Передайте offer на компьютер B,
+          вставьте его в поле и создайте answer. Передайте answer обратно и
+          примените его. ICE-кандидаты встроены в SDP.
+        </p>
+        <div class="controls">
+          <button id="manual-offer-microphone" type="button">
+            Offer: микрофон
+          </button>
+          <button id="manual-offer-screen" type="button">
+            Offer: экран
+          </button>
+          <button id="manual-accept-offer" type="button">
+            Accept offer → answer
+          </button>
+          <button id="manual-apply-answer" type="button">
+            Apply answer
+          </button>
+        </div>
+        <label for="manual-offer-sdp">Offer SDP</label>
+        <textarea id="manual-offer-sdp" rows="8"></textarea>
+        <button id="manual-copy-offer" type="button">Copy offer</button>
+        <label for="manual-answer-sdp">Answer SDP</label>
+        <textarea id="manual-answer-sdp" rows="8"></textarea>
+        <button id="manual-copy-answer" type="button">Copy answer</button>
+      </section>
     </main>
   </body>
 </html>

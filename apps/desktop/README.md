@@ -27,3 +27,17 @@ The main window also creates two local `RTCPeerConnection` instances:
 
 This is an offline loopback experiment. It does not use signaling or a
 Rendezvous Server and does not prove connectivity between two computers.
+
+## WebRTC between two computers
+
+The manual signaling section uses SDP copy/paste:
+
+1. Computer A clicks `Offer: микрофон` or `Offer: экран`.
+2. Computer A copies `Offer SDP` and sends it to computer B.
+3. Computer B pastes the offer and clicks `Accept offer → answer`.
+4. Computer B copies `Answer SDP` and sends it to computer A.
+5. Computer A pastes the answer and clicks `Apply answer`.
+6. Both computers click `Включить удалённый звук` for audio playback.
+
+The offer and answer contain gathered ICE candidates. This experiment does
+not use a signaling server or test reconnection.

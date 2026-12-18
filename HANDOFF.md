@@ -17,6 +17,7 @@
 - Добавлена Linux-сборка Tauri 2 в GitHub Actions.
 - Добавлен media probe для микрофона, камеры, экрана и системного звука.
 - Добавлен локальный WebRTC loopback probe для микрофона и screen capture.
+- Добавлен manual SDP signaling для двухкомпьютерного WebRTC.
 - Созданы начальные документы архитектуры, решений, roadmap, задач, тестирования,
   известных проблем и handoff.
 
@@ -30,6 +31,7 @@
 - Windows: `npm run tauri dev` запускает Vite на `127.0.0.1:1420` и desktop process.
 - Windows: media probe frontend и Tauri build проходят.
 - Windows: WebRTC loopback frontend и Tauri build проходят.
+- Windows: manual SDP signaling frontend и Tauri build проходят.
 - WebRTC loopback CI run `50408726008` завершён успешно на Windows и Linux.
 - Windows: WebRTC microphone loopback подключён и передал remote track.
   В начале звук был отрывистым; после нескольких секунд стал стабильным,
@@ -51,6 +53,7 @@
 
 - Tauri 2 shell проверен на Windows и Linux; Windows media probe частично работает.
 - WebRTC loopback ручная проверка выполнена, но качество аудио низкое.
+- Two-computer WebRTC signaling добавлен, но ручная проверка ещё не выполнена.
 - Linux hardware media probe ещё не выполнен.
 
 ## Изменённые файлы
@@ -81,7 +84,7 @@ npm run tauri build -- --debug --no-bundle
 
 ## Следующая задача
 
-Перейти к двухкомпьютерному WebRTC-эксперименту.
+Провести двухкомпьютерный WebRTC-эксперимент.
 
 ## Открытая проблема
 

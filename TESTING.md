@@ -23,6 +23,8 @@ npm run tauri build -- --debug --no-bundle
 - Media probe frontend собран через `npm run build`.
 - WebRTC loopback frontend собран через `npm run build`.
 - Tauri desktop build с WebRTC loopback завершён успешно.
+- Frontend build с manual SDP signaling завершён успешно.
+- Tauri desktop build с manual SDP signaling завершён успешно.
 - GitHub Actions run `50408726008` завершён успешно.
 - Tauri WebRTC loopback build прошёл на Windows и Linux.
 - Микрофон: успешно получен live audio track.
@@ -61,6 +63,7 @@ npm run tauri build -- --debug --no-bundle
 - Для обоих loopback-тестов статус был `WebRTC loopback connected`.
 - Консоль `npm run tauri dev`: ошибок после запуска desktop process нет.
 - Ручная проверка WebRTC loopback на Linux ещё не выполнена.
+- Двухкомпьютерный WebRTC signaling ещё не проверен вручную.
 
 ## CI
 

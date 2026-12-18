@@ -10,8 +10,11 @@
 - [ ] Проверен запуск Tauri 2 shell на Linux.
 - [x] Добавлен media probe для микрофона, камеры и демонстрации экрана.
 - [x] Добавлен локальный WebRTC loopback probe.
+- [x] Добавлен manual offer/answer signaling для двух компьютеров.
 - [x] Проверен WebRTC microphone loopback на Windows.
 - [x] Проверен WebRTC screen/system-audio loopback на Windows.
+- [ ] Проверен WebRTC microphone между двумя компьютерами.
+- [ ] Проверен WebRTC screen/system-audio между двумя компьютерами.
 - [x] Проверен WebRTC: микрофон и демонстрация экрана.
 - [x] Проверен системный звук на уровне capture и WebRTC playback.
 - [ ] Проверена фоновая работа.
