@@ -25,6 +25,8 @@ npm run tauri build -- --debug --no-bundle
 - Tauri desktop build с WebRTC loopback завершён успешно.
 - Frontend build с manual SDP signaling завершён успешно.
 - Tauri desktop build с manual SDP signaling завершён успешно.
+- GitHub Actions run `50411887805` завершён успешно.
+- Manual SDP signaling build прошёл на Windows и Linux.
 - GitHub Actions run `50408726008` завершён успешно.
 - Tauri WebRTC loopback build прошёл на Windows и Linux.
 - Микрофон: успешно получен live audio track.
@@ -75,4 +77,5 @@ GitHub Actions: https://github.com/vasick49-bot/kakicall/actions/runs/5039781026
 Tauri CI: https://github.com/vasick49-bot/kakicall/actions/runs/50399197132
 Media probe CI: https://github.com/vasick49-bot/kakicall/actions/runs/50403604926
 WebRTC loopback CI: https://github.com/vasick49-bot/kakicall/actions/runs/50408726008
+Two-computer signaling CI: https://github.com/vasick49-bot/kakicall/actions/runs/50411887805
 
