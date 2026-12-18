@@ -30,6 +30,7 @@
 - Windows: `npm run tauri dev` запускает Vite на `127.0.0.1:1420` и desktop process.
 - Windows: media probe frontend и Tauri build проходят.
 - Windows: WebRTC loopback frontend и Tauri build проходят.
+- WebRTC loopback CI run `50408726008` завершён успешно на Windows и Linux.
 - Windows: microphone capture получил live audio track.
 - Windows: screen capture получил live video и System Audio loopback tracks.
 - Windows: camera capture failed с `NotReadableError`, потому что физическая

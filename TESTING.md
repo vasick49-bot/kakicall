@@ -23,6 +23,8 @@ npm run tauri build -- --debug --no-bundle
 - Media probe frontend собран через `npm run build`.
 - WebRTC loopback frontend собран через `npm run build`.
 - Tauri desktop build с WebRTC loopback завершён успешно.
+- GitHub Actions run `50408726008` завершён успешно.
+- Tauri WebRTC loopback build прошёл на Windows и Linux.
 - Микрофон: успешно получен live audio track.
 - Микрофон: `По умолчанию - Микрофон (Realtek(R) Audio)`, device=`default`,
   `ready=live`, `muted=false`.
@@ -61,4 +63,5 @@ npm run tauri build -- --debug --no-bundle
 GitHub Actions: https://github.com/vasick49-bot/kakicall/actions/runs/50397810266
 Tauri CI: https://github.com/vasick49-bot/kakicall/actions/runs/50399197132
 Media probe CI: https://github.com/vasick49-bot/kakicall/actions/runs/50403604926
+WebRTC loopback CI: https://github.com/vasick49-bot/kakicall/actions/runs/50408726008
 
