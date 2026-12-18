@@ -3,7 +3,7 @@
 ## Этап 0 — Технический эксперимент
 
 - [x] Минимальный Rust workspace собирается на Windows.
-- [ ] Минимальный Rust workspace собирается на Linux.
+- [x] Минимальный Rust workspace собирается на Linux.
 - [x] Проверен запуск smoke executable на Windows.
 - [ ] Проверен Tauri 2.
 - [ ] Проверен WebRTC: микрофон и демонстрация экрана.

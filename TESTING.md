@@ -19,12 +19,14 @@ cargo run -p kakicall-smoke
 
 ### Linux
 
-- Локальная проверка недоступна в текущей Windows-среде.
-- Добавлен GitHub Actions workflow для проверки `ubuntu-latest`.
-- Результат реального Linux-run ещё не получен.
+- GitHub Actions run `50396603587` завершён успешно на `ubuntu-latest`.
+- `cargo test --workspace` прошёл.
+- `cargo run -p kakicall-smoke` вывел `kakicall smoke`.
 
 ## CI
 
 `.github/workflows/ci.yml` запускает `cargo test --workspace` и
 `cargo run -p kakicall-smoke` на `ubuntu-latest` и `windows-latest`.
+
+GitHub Actions: https://github.com/vasick49-bot/kakicall/actions/runs/50396603587
 

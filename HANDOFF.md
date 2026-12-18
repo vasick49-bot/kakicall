@@ -19,6 +19,7 @@
 - Windows: `cargo run -p kakicall-smoke` выводит `kakicall smoke`.
 - Windows: `cargo fmt --all -- --check` проходит.
 - GitHub Actions workflow проверяет Windows и Linux.
+- Linux-run `50396603587` завершён успешно.
 
 ## Что не работает
 
@@ -51,9 +52,9 @@ cargo run -p kakicall-smoke
 
 ## Следующая задача
 
-Получить реальный Linux-run через GitHub Actions. Затем добавить минимальный Tauri 2 shell.
+Добавить минимальный Tauri 2 shell и проверить сборку Windows/Linux.
 
 ## Открытая проблема
 
-Текущая среда — Windows, поэтому реальный Linux-run выполнить локально нельзя.
+Реальный Linux-run выполнен через GitHub Actions; локальная Linux-среда отсутствует.
 

@@ -20,7 +20,7 @@
 - [x] `cargo run -p kakicall-smoke` выводит `kakicall smoke`.
 - [x] Windows-проверка зафиксирована в `TESTING.md`.
 - [x] Linux-проверка добавлена в CI.
-- [ ] Реальный Linux-run выполнен.
+- [x] Реальный Linux-run выполнен.
 
 ## Следующая задача
 
