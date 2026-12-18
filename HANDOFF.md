@@ -31,6 +31,11 @@
 - Windows: media probe frontend и Tauri build проходят.
 - Windows: WebRTC loopback frontend и Tauri build проходят.
 - WebRTC loopback CI run `50408726008` завершён успешно на Windows и Linux.
+- Windows: WebRTC microphone loopback подключён и передал remote track.
+  В начале звук был отрывистым; после нескольких секунд стал стабильным,
+  но качество остаётся низким.
+- Windows: WebRTC screen/system-audio loopback передал 2 remote tracks.
+  Видео работает; системный звук содержит отрывки и стуки.
 - Windows: microphone capture получил live audio track.
 - Windows: screen capture получил live video и System Audio loopback tracks.
 - Windows: camera capture failed с `NotReadableError`, потому что физическая
@@ -45,7 +50,7 @@
 ## Что не работает
 
 - Tauri 2 shell проверен на Windows и Linux; Windows media probe частично работает.
-- WebRTC loopback собран, но ручная проверка ещё не выполнена.
+- WebRTC loopback ручная проверка выполнена, но качество аудио низкое.
 - Linux hardware media probe ещё не выполнен.
 
 ## Изменённые файлы
@@ -76,7 +81,7 @@ npm run tauri build -- --debug --no-bundle
 
 ## Следующая задача
 
-Выполнить Windows WebRTC loopback и зафиксировать результаты.
+Перейти к двухкомпьютерному WebRTC-эксперименту.
 
 ## Открытая проблема
 

@@ -20,11 +20,11 @@
 - [x] WebRTC loopback UI создан.
 - [x] Frontend build завершён успешно.
 - [x] Tauri build завершён успешно.
-- [ ] Ручной microphone loopback-тест выполнен.
-- [ ] Ручной screen/system-audio loopback-тест выполнен.
+- [x] Ручной microphone loopback-тест выполнен.
+- [x] Ручной screen/system-audio loopback-тест выполнен.
 - [ ] Результаты Linux WebRTC probe зафиксированы.
 
 ## Следующая задача
 
-Выполнить Windows WebRTC loopback и зафиксировать результаты.
+Перейти к двухкомпьютерному WebRTC-эксперименту и планировать шумоподавление.
 

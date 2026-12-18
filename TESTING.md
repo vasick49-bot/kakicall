@@ -52,7 +52,15 @@ npm run tauri build -- --debug --no-bundle
 - GitHub Actions run `50403604926` завершён успешно.
 - Media probe frontend и Tauri desktop build прошли на Windows и Linux.
 - Ручная проверка hardware на Linux ещё не выполнена.
-- Ручная проверка WebRTC loopback на Windows ещё не выполнена.
+- WebRTC microphone loopback: успешно подключён, remote track получен.
+  В начале звук шёл отрывками; после нескольких секунд воспроизведение
+  стало стабильным и разговор был возможен. Качество всё ещё низкое.
+- WebRTC screen/system-audio loopback: успешно подключён, remote tracks=2.
+  Видео демонстрации экрана работает. Системный звук воспроизводится
+  с сильными артефактами: слышны лишь отрывки и стуки.
+- Для обоих loopback-тестов статус был `WebRTC loopback connected`.
+- Консоль `npm run tauri dev`: ошибок после запуска desktop process нет.
+- Ручная проверка WebRTC loopback на Linux ещё не выполнена.
 
 ## CI
 
