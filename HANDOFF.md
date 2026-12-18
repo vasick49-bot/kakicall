@@ -19,7 +19,7 @@
 - Windows: `cargo run -p kakicall-smoke` выводит `kakicall smoke`.
 - Windows: `cargo fmt --all -- --check` проходит.
 - GitHub Actions workflow проверяет Windows и Linux.
-- Linux-run `50397643267` завершён успешно.
+- Linux-run `50397810266` завершён успешно.
 
 ## Что не работает
 
