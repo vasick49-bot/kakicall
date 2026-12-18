@@ -24,6 +24,31 @@
       <output id="media-status" aria-live="polite">Инициализация...</output>
       <output id="media-devices" aria-live="polite"></output>
       <video id="media-preview" autoplay muted playsinline></video>
+
+      <section class="webrtc-section">
+        <h2>WebRTC loopback</h2>
+        <p>
+          Два локальных RTCPeerConnection передают выбранный stream через ICE.
+          Это проверка WebView и media transport без signaling server.
+        </p>
+        <div class="controls">
+          <button id="webrtc-microphone" type="button">
+            WebRTC микрофон
+          </button>
+          <button id="webrtc-screen" type="button">
+            WebRTC экран + системный звук
+          </button>
+          <button id="play-webrtc" type="button">Включить удалённый звук</button>
+        </div>
+        <output id="webrtc-status" aria-live="polite">Не запущено</output>
+        <video
+          id="webrtc-remote-video"
+          autoplay
+          muted
+          playsinline
+        ></video>
+        <audio id="webrtc-remote-audio" autoplay></audio>
+      </section>
     </main>
   </body>
 </html>

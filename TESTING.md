@@ -21,6 +21,8 @@ npm run tauri build -- --debug --no-bundle
 - Desktop executable запустился и оставался активным в течение проверки.
 - `npm run tauri dev` запустил Vite на `127.0.0.1:1420` и desktop process.
 - Media probe frontend собран через `npm run build`.
+- WebRTC loopback frontend собран через `npm run build`.
+- Tauri desktop build с WebRTC loopback завершён успешно.
 - Микрофон: успешно получен live audio track.
 - Микрофон: `По умолчанию - Микрофон (Realtek(R) Audio)`, device=`default`,
   `ready=live`, `muted=false`.
@@ -48,6 +50,7 @@ npm run tauri build -- --debug --no-bundle
 - GitHub Actions run `50403604926` завершён успешно.
 - Media probe frontend и Tauri desktop build прошли на Windows и Linux.
 - Ручная проверка hardware на Linux ещё не выполнена.
+- Ручная проверка WebRTC loopback на Windows ещё не выполнена.
 
 ## CI
 

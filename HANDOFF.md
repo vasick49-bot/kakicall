@@ -16,6 +16,7 @@
 - Проверен запуск Tauri desktop process на Windows.
 - Добавлена Linux-сборка Tauri 2 в GitHub Actions.
 - Добавлен media probe для микрофона, камеры, экрана и системного звука.
+- Добавлен локальный WebRTC loopback probe для микрофона и screen capture.
 - Созданы начальные документы архитектуры, решений, roadmap, задач, тестирования,
   известных проблем и handoff.
 
@@ -28,6 +29,7 @@
 - Windows: Tauri desktop process запускается.
 - Windows: `npm run tauri dev` запускает Vite на `127.0.0.1:1420` и desktop process.
 - Windows: media probe frontend и Tauri build проходят.
+- Windows: WebRTC loopback frontend и Tauri build проходят.
 - Windows: microphone capture получил live audio track.
 - Windows: screen capture получил live video и System Audio loopback tracks.
 - Windows: camera capture failed с `NotReadableError`, потому что физическая
@@ -42,6 +44,7 @@
 ## Что не работает
 
 - Tauri 2 shell проверен на Windows и Linux; Windows media probe частично работает.
+- WebRTC loopback собран, но ручная проверка ещё не выполнена.
 - Linux hardware media probe ещё не выполнен.
 
 ## Изменённые файлы
@@ -72,7 +75,7 @@ npm run tauri build -- --debug --no-bundle
 
 ## Следующая задача
 
-Выполнить Linux media probe и перейти к WebRTC-эксперименту.
+Выполнить Windows WebRTC loopback и зафиксировать результаты.
 
 ## Открытая проблема
 

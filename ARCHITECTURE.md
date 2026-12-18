@@ -39,3 +39,11 @@
 - запуск desktop process;
 - сборку на Windows и Linux через GitHub Actions.
 
+Локальный WebRTC loopback в `apps/desktop` проверяет:
+
+- создание двух RTCPeerConnection;
+- exchange offer/answer без signaling server;
+- передачу audio/video tracks через ICE;
+- remote audio/video playback;
+- прекращение stream и peer connections.
+

@@ -2,9 +2,9 @@
 
 ## Активная задача
 
-### Media probe для Tauri 2
+### WebRTC loopback для Tauri 2
 
-Цель: проверить доступ к микрофону, камере, экрану и системному звуку.
+Цель: проверить передачу media stream через два локальных RTCPeerConnection.
 
 Файлы:
 
@@ -17,12 +17,14 @@
 - [x] Media probe UI создан.
 - [x] Frontend build завершён успешно.
 - [x] Tauri build завершён успешно.
-- [x] Ручной микрофон-тест выполнен.
-- [x] Ручной camera-тест выполнен.
-- [x] Ручной screen/system-audio-тест выполнен.
-- [ ] Результаты Linux media probe зафиксированы.
+- [x] WebRTC loopback UI создан.
+- [x] Frontend build завершён успешно.
+- [x] Tauri build завершён успешно.
+- [ ] Ручной microphone loopback-тест выполнен.
+- [ ] Ручной screen/system-audio loopback-тест выполнен.
+- [ ] Результаты Linux WebRTC probe зафиксированы.
 
 ## Следующая задача
 
-Выполнить Linux media probe и перейти к WebRTC-эксперименту.
+Выполнить Windows WebRTC loopback и зафиксировать результаты.
 

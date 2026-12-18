@@ -10,5 +10,7 @@
   `NotReadableError: Could not start video source`.
 - Probe не воспроизводит captured microphone/system audio, поэтому слуховая
   проверка эха и системного звука ещё не выполнена.
+- WebRTC loopback не проверен вручную и не тестирует connectivity между
+  двумя компьютерами или двумя Tauri process.
 - Ручная media-проверка на Linux ещё не выполнена.
 
