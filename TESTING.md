@@ -19,6 +19,7 @@ npm run tauri build -- --debug --no-bundle
 - `cargo run -p kakicall-smoke` вывел `kakicall smoke`.
 - `npm run tauri build -- --debug --no-bundle` завершён успешно.
 - Desktop executable запустился и оставался активным в течение проверки.
+- `npm run tauri dev` запустил Vite на `127.0.0.1:1420` и desktop process.
 - Media probe frontend собран через `npm run build`.
 - Ручная проверка микрофона, камеры, экрана и системного звука ещё не выполнена.
 

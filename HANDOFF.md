@@ -26,6 +26,7 @@
 - Windows: `cargo fmt --all -- --check` проходит.
 - Windows: `npm run tauri build -- --debug --no-bundle` проходит.
 - Windows: Tauri desktop process запускается.
+- Windows: `npm run tauri dev` запускает Vite на `127.0.0.1:1420` и desktop process.
 - Windows: media probe frontend и Tauri build проходят.
 - GitHub Actions workflow проверяет Windows и Linux.
 - Linux-run `50397810266` завершён успешно.
