@@ -19,7 +19,7 @@ cargo run -p kakicall-smoke
 
 ### Linux
 
-- GitHub Actions run `50396603587` завершён успешно на `ubuntu-latest`.
+- GitHub Actions run `50397643267` завершён успешно на `ubuntu-latest`.
 - `cargo test --workspace` прошёл.
 - `cargo run -p kakicall-smoke` вывел `kakicall smoke`.
 
@@ -28,5 +28,5 @@ cargo run -p kakicall-smoke
 `.github/workflows/ci.yml` запускает `cargo test --workspace` и
 `cargo run -p kakicall-smoke` на `ubuntu-latest` и `windows-latest`.
 
-GitHub Actions: https://github.com/vasick49-bot/kakicall/actions/runs/50396603587
+GitHub Actions: https://github.com/vasick49-bot/kakicall/actions/runs/50397643267
 
