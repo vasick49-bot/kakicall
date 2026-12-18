@@ -28,6 +28,12 @@
 - Windows: Tauri desktop process запускается.
 - Windows: `npm run tauri dev` запускает Vite на `127.0.0.1:1420` и desktop process.
 - Windows: media probe frontend и Tauri build проходят.
+- Windows: microphone capture получил live audio track.
+- Windows: screen capture получил live video и System Audio loopback tracks.
+- Windows: camera capture failed с `NotReadableError`, потому что физическая
+  камера отсутствует, а OBS Virtual Camera недоступна для WebView.
+- Windows: stop button завершает active probe.
+- Windows: console не показал ошибок после запуска desktop process.
 - GitHub Actions workflow проверяет Windows и Linux.
 - Linux-run `50397810266` завершён успешно.
 - Tauri CI run `50399197132` завершён успешно.
@@ -35,7 +41,8 @@
 
 ## Что не работает
 
-- Tauri 2 shell проверен на Windows и Linux; media-функции ещё не проверены.
+- Tauri 2 shell проверен на Windows и Linux; Windows media probe частично работает.
+- Linux hardware media probe ещё не выполнен.
 
 ## Изменённые файлы
 
@@ -65,9 +72,10 @@ npm run tauri build -- --debug --no-bundle
 
 ## Следующая задача
 
-Выполнить ручной media probe на Windows и Linux.
+Выполнить Linux media probe и перейти к WebRTC-эксперименту.
 
 ## Открытая проблема
 
-Реальный Linux-run выполнен через GitHub Actions; локальная Linux-среда отсутствует.
+Реальный Linux build выполнен через GitHub Actions; локальная Linux-среда
+для hardware media probe отсутствует.
 
