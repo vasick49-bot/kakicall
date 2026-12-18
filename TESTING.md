@@ -5,6 +5,7 @@
 ```powershell
 cargo test --workspace
 cargo run -p kakicall-smoke
+npm run tauri build -- --debug --no-bundle
 ```
 
 ## Результаты
@@ -16,17 +17,23 @@ cargo run -p kakicall-smoke
 - `cargo fmt --all -- --check` завершён успешно.
 - `cargo test --workspace` завершён успешно.
 - `cargo run -p kakicall-smoke` вывел `kakicall smoke`.
+- `npm run tauri build -- --debug --no-bundle` завершён успешно.
+- Desktop executable запустился и оставался активным в течение проверки.
 
 ### Linux
 
 - GitHub Actions run `50397810266` завершён успешно на `ubuntu-latest`.
 - `cargo test --workspace` прошёл.
 - `cargo run -p kakicall-smoke` вывел `kakicall smoke`.
+- GitHub Actions run `50399197132` завершён успешно.
+- Tauri desktop build прошёл на `ubuntu-latest`.
 
 ## CI
 
-`.github/workflows/ci.yml` запускает `cargo test --workspace` и
-`cargo run -p kakicall-smoke` на `ubuntu-latest` и `windows-latest`.
+`.github/workflows/ci.yml` запускает `cargo test --workspace`,
+`cargo run -p kakicall-smoke` и Tauri desktop build на `ubuntu-latest`
+и `windows-latest`.
 
 GitHub Actions: https://github.com/vasick49-bot/kakicall/actions/runs/50397810266
+Tauri CI: https://github.com/vasick49-bot/kakicall/actions/runs/50399197132
 

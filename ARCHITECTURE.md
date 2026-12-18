@@ -2,7 +2,7 @@
 
 ## Текущее состояние
 
-В репозитории создан минимальный Rust workspace для проверки инструментов сборки.
+В репозитории создан минимальный Rust workspace и Tauri 2 desktop shell.
 Полноценные компоненты Desktop Client, Node Engine и Rendezvous Server ещё не реализованы.
 
 ## Целевая структура
@@ -30,4 +30,12 @@
 - сборку и запуск executable;
 - выполнение unit-теста;
 - наличие общего рабочего процесса для Windows и Linux.
+
+Минимальный Tauri shell в `apps/desktop` проверяет:
+
+- сборку frontend TypeScript/Vite;
+- вызов Rust-кода из frontend;
+- создание desktop executable;
+- запуск desktop process;
+- сборку на Windows и Linux через GitHub Actions.
 

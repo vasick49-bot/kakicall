@@ -2,27 +2,25 @@
 
 ## Активная задача
 
-### Минимальный Rust workspace
+### Минимальный Tauri 2 shell
 
-Цель: проверить, что Rust workspace собирается, тестируется и запускается.
+Цель: проверить сборку Tauri 2 на Windows и Linux.
 
 Файлы:
 
+- `apps/desktop/`
 - `Cargo.toml`
-- `rust-toolchain.toml`
-- `crates/smoke/Cargo.toml`
-- `crates/smoke/src/lib.rs`
-- `crates/smoke/src/main.rs`
+- `.github/workflows/ci.yml`
 
 Критерий готовности:
 
-- [x] `cargo test --workspace` завершается успешно.
-- [x] `cargo run -p kakicall-smoke` выводит `kakicall smoke`.
-- [x] Windows-проверка зафиксирована в `TESTING.md`.
-- [x] Linux-проверка добавлена в CI.
-- [x] Реальный Linux-run выполнен.
+- [x] Tauri 2 shell создан в `apps/desktop`.
+- [x] Windows build завершён успешно.
+- [x] Desktop process запускается на Windows.
+- [x] Linux build добавлен в CI.
+- [x] Linux build выполнен успешно.
 
 ## Следующая задача
 
-После проверки workspace добавить минимальный Tauri 2 shell и проверить сборку Windows/Linux.
+Проверить WebRTC, микрофон, системный звук и демонстрацию экрана на Windows/Linux.
 

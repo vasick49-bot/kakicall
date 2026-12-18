@@ -5,7 +5,9 @@
 - [x] Минимальный Rust workspace собирается на Windows.
 - [x] Минимальный Rust workspace собирается на Linux.
 - [x] Проверен запуск smoke executable на Windows.
-- [ ] Проверен Tauri 2.
+- [x] Проверен минимальный Tauri 2 shell на Windows.
+- [x] Проверена сборка Tauri 2 shell на Linux через CI.
+- [ ] Проверен запуск Tauri 2 shell на Linux.
 - [ ] Проверен WebRTC: микрофон и демонстрация экрана.
 - [ ] Проверен системный звук.
 - [ ] Проверена фоновая работа.
@@ -13,12 +15,13 @@
 
 ## Следующие этапы
 
-1. Фундамент: workspace, identity, SQLite.
-2. Сеть: Node Engine, LAN, VPN, P2P, Rendezvous.
-3. Синхронизация: Event Log, queue, ACK.
-4. Переписка.
-5. Комнаты и звонки.
-6. Файлы.
-7. Резервное копирование.
-8. Группы.
+1. Media-эксперимент: WebRTC, микрофон, системный звук, экран.
+2. Фундамент: workspace, identity, SQLite.
+3. Сеть: Node Engine, LAN, VPN, P2P, Rendezvous.
+4. Синхронизация: Event Log, queue, ACK.
+5. Переписка.
+6. Комнаты и звонки.
+7. Файлы.
+8. Резервное копирование.
+9. Группы.
 
