@@ -19,6 +19,8 @@ npm run tauri build -- --debug --no-bundle
 - `cargo run -p kakicall-smoke` вывел `kakicall smoke`.
 - `npm run tauri build -- --debug --no-bundle` завершён успешно.
 - Desktop executable запустился и оставался активным в течение проверки.
+- Media probe frontend собран через `npm run build`.
+- Ручная проверка микрофона, камеры, экрана и системного звука ещё не выполнена.
 
 ### Linux
 
@@ -27,6 +29,7 @@ npm run tauri build -- --debug --no-bundle
 - `cargo run -p kakicall-smoke` вывел `kakicall smoke`.
 - GitHub Actions run `50399197132` завершён успешно.
 - Tauri desktop build прошёл на `ubuntu-latest`.
+- Media probe UI добавлен в Tauri shell.
 
 ## CI
 

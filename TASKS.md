@@ -2,9 +2,9 @@
 
 ## Активная задача
 
-### Минимальный Tauri 2 shell
+### Media probe для Tauri 2
 
-Цель: проверить сборку Tauri 2 на Windows и Linux.
+Цель: проверить доступ к микрофону, камере, экрану и системному звуку.
 
 Файлы:
 
@@ -14,13 +14,15 @@
 
 Критерий готовности:
 
-- [x] Tauri 2 shell создан в `apps/desktop`.
-- [x] Windows build завершён успешно.
-- [x] Desktop process запускается на Windows.
-- [x] Linux build добавлен в CI.
-- [x] Linux build выполнен успешно.
+- [x] Media probe UI создан.
+- [x] Frontend build завершён успешно.
+- [x] Tauri build завершён успешно.
+- [ ] Ручной микрофон-тест выполнен.
+- [ ] Ручной camera-тест выполнен.
+- [ ] Ручной screen/system-audio-тест выполнен.
+- [ ] Результаты Linux media probe зафиксированы.
 
 ## Следующая задача
 
-Проверить WebRTC, микрофон, системный звук и демонстрацию экрана на Windows/Linux.
+Выполнить ручной media probe на Windows и Linux и зафиксировать ограничения.
 

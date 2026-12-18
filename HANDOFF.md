@@ -15,6 +15,7 @@
 - Проверена сборка Tauri 2 на Windows.
 - Проверен запуск Tauri desktop process на Windows.
 - Добавлена Linux-сборка Tauri 2 в GitHub Actions.
+- Добавлен media probe для микрофона, камеры, экрана и системного звука.
 - Созданы начальные документы архитектуры, решений, roadmap, задач, тестирования,
   известных проблем и handoff.
 
@@ -25,6 +26,7 @@
 - Windows: `cargo fmt --all -- --check` проходит.
 - Windows: `npm run tauri build -- --debug --no-bundle` проходит.
 - Windows: Tauri desktop process запускается.
+- Windows: media probe frontend и Tauri build проходят.
 - GitHub Actions workflow проверяет Windows и Linux.
 - Linux-run `50397810266` завершён успешно.
 - Tauri CI run `50399197132` завершён успешно.
@@ -61,7 +63,7 @@ npm run tauri build -- --debug --no-bundle
 
 ## Следующая задача
 
-Проверить WebRTC, микрофон, системный звук и демонстрацию экрана.
+Выполнить ручной media probe на Windows и Linux.
 
 ## Открытая проблема
 
