@@ -30,6 +30,7 @@
 - GitHub Actions workflow проверяет Windows и Linux.
 - Linux-run `50397810266` завершён успешно.
 - Tauri CI run `50399197132` завершён успешно.
+- Media probe CI run `50403604926` завершён успешно.
 
 ## Что не работает
 

@@ -30,6 +30,8 @@ npm run tauri build -- --debug --no-bundle
 - GitHub Actions run `50399197132` завершён успешно.
 - Tauri desktop build прошёл на `ubuntu-latest`.
 - Media probe UI добавлен в Tauri shell.
+- GitHub Actions run `50403604926` завершён успешно.
+- Media probe frontend и Tauri desktop build прошли на Windows и Linux.
 
 ## CI
 
@@ -39,4 +41,5 @@ npm run tauri build -- --debug --no-bundle
 
 GitHub Actions: https://github.com/vasick49-bot/kakicall/actions/runs/50397810266
 Tauri CI: https://github.com/vasick49-bot/kakicall/actions/runs/50399197132
+Media probe CI: https://github.com/vasick49-bot/kakicall/actions/runs/50403604926
 
