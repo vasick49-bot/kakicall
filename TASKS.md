@@ -21,6 +21,10 @@
 - [x] ICE gathering timeout fix собран.
 - [x] Visible diagnostic log добавлен.
 - [x] Manual offer/answer listeners исправлены.
+- [x] Polished desktop UI создан.
+- [x] Diagnostic log сохраняется в файл.
+- [x] Windows NSIS installer собран и проверен.
+- [x] GitHub private release создан.
 - [x] Ручной microphone loopback-тест выполнен.
 - [x] Ручной screen/system-audio loopback-тест выполнен.
 - [ ] Ручной microphone two-computer-тест выполнен.

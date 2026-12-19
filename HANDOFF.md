@@ -18,6 +18,9 @@
 - Добавлен media probe для микрофона, камеры, экрана и системного звука.
 - Добавлен локальный WebRTC loopback probe для микрофона и screen capture.
 - Добавлен manual SDP signaling для двухкомпьютерного WebRTC.
+- Добавлен polished desktop UI и persistent diagnostic log.
+- Собран и проверен Windows NSIS installer.
+- Создан private GitHub release v0.1.0-tech.
 - Созданы начальные документы архитектуры, решений, roadmap, задач, тестирования,
   известных проблем и handoff.
 
@@ -34,6 +37,8 @@
 - Windows: manual SDP signaling frontend и Tauri build проходят.
 - Windows: manual SDP signaling ICE gathering fix собран.
 - Windows: visible diagnostic log и исправленные manual listeners собраны.
+- Windows: polished UI build и diagnostic log save test проходят.
+- Windows: NSIS installer установлен и запущен.
 - Diagnostic log CI run `50417132319` завершён успешно на Windows и Linux.
 - Two-computer signaling CI run `50411887805` завершён успешно на Windows и Linux.
 - ICE gathering fix CI run `50415062282` завершён успешно на Windows и Linux.
@@ -62,6 +67,7 @@
 - WebView может не завершать ICE gathering; добавлен grace-period после
   последнего кандидата.
 - Visible diagnostic log добавлен для отображения действий и ошибок.
+- Diagnostic log в dev сохраняется в `apps/desktop/kakicall-diagnostic.log`.
 - Linux hardware media probe ещё не выполнен.
 
 ## Изменённые файлы
@@ -88,14 +94,17 @@
 cargo test --workspace
 cargo run -p kakicall-smoke
 npm run tauri build -- --debug --no-bundle
+npm run tauri build -- --debug
 ```
 
 ## Следующая задача
 
-Провести двухкомпьютерный WebRTC-эксперимент.
+Передать другу private installer release и проверить лог на втором компьютере.
 
 ## Открытая проблема
 
 Реальный Linux build выполнен через GitHub Actions; локальная Linux-среда
 для hardware media probe отсутствует.
+
+Для скачивания private release другу нужен доступ к GitHub repository.
 

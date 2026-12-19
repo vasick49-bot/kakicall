@@ -11,6 +11,9 @@
 - [x] Добавлен media probe для микрофона, камеры и демонстрации экрана.
 - [x] Добавлен локальный WebRTC loopback probe.
 - [x] Добавлен manual offer/answer signaling для двух компьютеров.
+- [x] Добавлен polished desktop UI.
+- [x] Diagnostic log сохраняется в файл.
+- [x] Собран Windows NSIS installer.
 - [x] Проверен WebRTC microphone loopback на Windows.
 - [x] Проверен WebRTC screen/system-audio loopback на Windows.
 - [ ] Проверен WebRTC microphone между двумя компьютерами.

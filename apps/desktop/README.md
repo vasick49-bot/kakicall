@@ -48,3 +48,11 @@ The bottom of the window contains a visible diagnostic log. It records script
 loading, button clicks, media status, WebRTC status, window errors and
 unhandled promise rejections. The same entries are written to the WebView
 console.
+
+## Save diagnostic log
+
+Open the `Диагностика` page and click `Сохранить diagnostic log`.
+
+- In development, the file is saved as `apps/desktop/kakicall-diagnostic.log`.
+- In an installed app, the file is saved in the app-data directory.
+- `Открыть сохранённый log` opens the saved file with the default editor.

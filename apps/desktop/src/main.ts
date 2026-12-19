@@ -1,3 +1,6 @@
+import { invoke } from "@tauri-apps/api/core";
+import { openPath } from "@tauri-apps/plugin-opener";
+
 type MediaProbe = {
   kind: "microphone" | "camera" | "screen";
   stream: MediaStream;
@@ -22,8 +25,11 @@ const answerSdpElement =
   document.querySelector<HTMLTextAreaElement>("#manual-answer-sdp");
 const diagnosticLogElement =
   document.querySelector<HTMLPreElement>("#diagnostic-log");
+const diagnosticPathElement =
+  document.querySelector<HTMLOutputElement>("#diagnostic-path");
 
 const diagnosticEntries: string[] = [];
+let savedDiagnosticPath: string | null = null;
 
 function logDiagnostic(message: string): void {
   const timestamp = new Date().toLocaleTimeString();
@@ -36,6 +42,53 @@ function logDiagnostic(message: string): void {
     diagnosticLogElement.textContent = diagnosticEntries.join("\n");
   }
   console.log(entry);
+}
+
+function setView(view: string): void {
+  document.querySelectorAll<HTMLElement>(".page-view").forEach((page) => {
+    page.classList.toggle("active", page.dataset.page === view);
+  });
+  document.querySelectorAll<HTMLButtonElement>(".nav-button").forEach((button) => {
+    button.classList.toggle("active", button.dataset.view === view);
+  });
+  logDiagnostic(`view changed: ${view}`);
+}
+
+async function saveDiagnosticLog(): Promise<void> {
+  const log = diagnosticEntries.join("\n");
+  logDiagnostic("saving diagnostic log...");
+
+  try {
+    const path = await invoke<string>("save_diagnostic_log", { log });
+    savedDiagnosticPath = path;
+    if (diagnosticPathElement) {
+      diagnosticPathElement.textContent = path;
+    }
+    logDiagnostic(`diagnostic log saved: ${path}`);
+  } catch (error) {
+    const detail =
+      error instanceof Error
+        ? `${error.name}: ${error.message}`
+        : String(error);
+    logDiagnostic(`diagnostic log save failed: ${detail}`);
+  }
+}
+
+async function openDiagnosticLog(): Promise<void> {
+  if (!savedDiagnosticPath) {
+    logDiagnostic("diagnostic log has not been saved");
+    return;
+  }
+
+  try {
+    await openPath(savedDiagnosticPath);
+  } catch (error) {
+    const detail =
+      error instanceof Error
+        ? `${error.name}: ${error.message}`
+        : String(error);
+    logDiagnostic(`diagnostic log open failed: ${detail}`);
+  }
 }
 
 function setStatus(message: string): void {
@@ -562,6 +615,36 @@ document.querySelector("#clear-diagnostic-log")?.addEventListener("click", () =>
   }
   logDiagnostic("diagnostic log cleared");
 });
+
+document.querySelectorAll<HTMLButtonElement>(".nav-button").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (button.dataset.view) {
+      setView(button.dataset.view);
+    }
+  });
+});
+
+document
+  .querySelectorAll<HTMLButtonElement>("[data-open-view]")
+  .forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.dataset.openView) {
+        setView(button.dataset.openView);
+      }
+    });
+  });
+
+document
+  .querySelector("#save-diagnostic-log")
+  ?.addEventListener("click", () => {
+    void saveDiagnosticLog();
+  });
+
+document
+  .querySelector("#open-diagnostic-log")
+  ?.addEventListener("click", () => {
+    void openDiagnosticLog();
+  });
 
 window.addEventListener("error", (event) => {
   logDiagnostic(`window error: ${event.message}`);

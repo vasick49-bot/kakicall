@@ -17,6 +17,7 @@
   `iceGatheringState` в `complete`; manual signaling использует 2-second
   grace-period после последнего кандидата.
 - Visible diagnostic log добавлен, но ручная проверка ещё не выполнена.
+- Для скачивания private release другу нужен доступ к GitHub repository.
 - Микрофон: в начале WebRTC playback появляются отрывки; после нескольких
   секунд звук стабилизируется, но качество остаётся низким.
 - Системный звук: WebRTC playback содержит сильные артефакты, отрывки и

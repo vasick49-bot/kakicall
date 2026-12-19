@@ -6,6 +6,7 @@
 cargo test --workspace
 cargo run -p kakicall-smoke
 npm run tauri build -- --debug --no-bundle
+npm run tauri build -- --debug
 ```
 
 ## Результаты
@@ -32,6 +33,12 @@ npm run tauri build -- --debug --no-bundle
 - Visible diagnostic log build прошёл на Windows и Linux.
 - Manual offer/answer listeners перенесены из nested callback.
 - Ручная проверка diagnostic log ещё не выполнена.
+- Polished UI: frontend build завершён успешно.
+- `cargo test --workspace`: diagnostic log save test прошёл.
+- Windows installer build: NSIS и MSI созданы.
+- NSIS installer: silent install завершён, installed app запустился.
+- Windows installer release:
+  https://github.com/vasick49-bot/kakicall/releases/tag/v0.1.0-tech
 - GitHub Actions run `50411887805` завершён успешно.
 - Manual SDP signaling build прошёл на Windows и Linux.
 - GitHub Actions run `50415062282` завершён успешно.
