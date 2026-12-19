@@ -20,14 +20,33 @@ const offerSdpElement =
   document.querySelector<HTMLTextAreaElement>("#manual-offer-sdp");
 const answerSdpElement =
   document.querySelector<HTMLTextAreaElement>("#manual-answer-sdp");
+const diagnosticLogElement =
+  document.querySelector<HTMLPreElement>("#diagnostic-log");
+
+const diagnosticEntries: string[] = [];
+
+function logDiagnostic(message: string): void {
+  const timestamp = new Date().toLocaleTimeString();
+  const entry = `[${timestamp}] ${message}`;
+  diagnosticEntries.push(entry);
+  if (diagnosticEntries.length > 100) {
+    diagnosticEntries.shift();
+  }
+  if (diagnosticLogElement) {
+    diagnosticLogElement.textContent = diagnosticEntries.join("\n");
+  }
+  console.log(entry);
+}
 
 function setStatus(message: string): void {
+  logDiagnostic(`media status: ${message}`);
   if (statusElement) {
     statusElement.textContent = message;
   }
 }
 
 function setWebRtcStatus(message: string): void {
+  logDiagnostic(`webrtc status: ${message}`);
   if (webRtcStatusElement) {
     webRtcStatusElement.textContent = message;
   }
@@ -440,44 +459,52 @@ async function startWebRtcLoopback(
 }
 
 document.querySelector("#probe-microphone")?.addEventListener("click", () => {
+  logDiagnostic("button click: probe-microphone");
   void startProbe("microphone", () =>
     navigator.mediaDevices.getUserMedia({ audio: true, video: false }),
   );
 });
 
 document.querySelector("#probe-camera")?.addEventListener("click", () => {
+  logDiagnostic("button click: probe-camera");
   void startProbe("camera", () =>
     navigator.mediaDevices.getUserMedia({ audio: false, video: true }),
   );
 });
 
 document.querySelector("#probe-screen")?.addEventListener("click", () => {
+  logDiagnostic("button click: probe-screen");
   void startProbe("screen", () =>
     navigator.mediaDevices.getDisplayMedia({ audio: true, video: true }),
   );
 });
 
 document.querySelector("#stop-probe")?.addEventListener("click", () => {
+  logDiagnostic("button click: stop-probe");
   stopAllMedia();
   setStatus("Stopped");
   setWebRtcStatus("Stopped");
 });
 
 document.querySelector("#enumerate-devices")?.addEventListener("click", () => {
+  logDiagnostic("button click: enumerate-devices");
   void enumerateDevices();
 });
 
 document
   .querySelector("#webrtc-microphone")
   ?.addEventListener("click", () => {
+    logDiagnostic("button click: webrtc-microphone");
     void startWebRtcLoopback("microphone");
   });
 
 document.querySelector("#webrtc-screen")?.addEventListener("click", () => {
+  logDiagnostic("button click: webrtc-screen");
   void startWebRtcLoopback("screen");
 });
 
 document.querySelector("#play-webrtc")?.addEventListener("click", () => {
+  logDiagnostic("button click: play-webrtc");
   if (remoteAudioElement) {
     void remoteAudioElement.play().catch((error: unknown) => {
       const detail =
@@ -487,40 +514,68 @@ document.querySelector("#play-webrtc")?.addEventListener("click", () => {
       setWebRtcStatus(`Remote audio playback failed\n${detail}`);
     });
 
-    document
-      .querySelector("#manual-offer-microphone")
-      ?.addEventListener("click", () => {
-        void createManualOffer("microphone");
-      });
-
-    document
-      .querySelector("#manual-offer-screen")
-      ?.addEventListener("click", () => {
-        void createManualOffer("screen");
-      });
-
-    document
-      .querySelector("#manual-accept-offer")
-      ?.addEventListener("click", () => {
-        void acceptManualOffer();
-      });
-
-    document
-      .querySelector("#manual-apply-answer")
-      ?.addEventListener("click", () => {
-        void applyManualAnswer();
-      });
-
-    document.querySelector("#manual-copy-offer")?.addEventListener("click", () => {
-      void copySdp(offerSdpElement);
-    });
-
-    document.querySelector("#manual-copy-answer")?.addEventListener("click", () => {
-      void copySdp(answerSdpElement);
-    });
   }
+});
+
+document
+  .querySelector("#manual-offer-microphone")
+  ?.addEventListener("click", () => {
+    logDiagnostic("button click: manual-offer-microphone");
+    void createManualOffer("microphone");
+  });
+
+document
+  .querySelector("#manual-offer-screen")
+  ?.addEventListener("click", () => {
+    logDiagnostic("button click: manual-offer-screen");
+    void createManualOffer("screen");
+  });
+
+document
+  .querySelector("#manual-accept-offer")
+  ?.addEventListener("click", () => {
+    logDiagnostic("button click: manual-accept-offer");
+    void acceptManualOffer();
+  });
+
+document
+  .querySelector("#manual-apply-answer")
+  ?.addEventListener("click", () => {
+    logDiagnostic("button click: manual-apply-answer");
+    void applyManualAnswer();
+  });
+
+document.querySelector("#manual-copy-offer")?.addEventListener("click", () => {
+  logDiagnostic("button click: manual-copy-offer");
+  void copySdp(offerSdpElement);
+});
+
+document.querySelector("#manual-copy-answer")?.addEventListener("click", () => {
+  logDiagnostic("button click: manual-copy-answer");
+  void copySdp(answerSdpElement);
+});
+
+document.querySelector("#clear-diagnostic-log")?.addEventListener("click", () => {
+  diagnosticEntries.length = 0;
+  if (diagnosticLogElement) {
+    diagnosticLogElement.textContent = "";
+  }
+  logDiagnostic("diagnostic log cleared");
+});
+
+window.addEventListener("error", (event) => {
+  logDiagnostic(`window error: ${event.message}`);
+});
+
+window.addEventListener("unhandledrejection", (event) => {
+  const reason =
+    event.reason instanceof Error
+      ? `${event.reason.name}: ${event.reason.message}`
+      : String(event.reason);
+  logDiagnostic(`unhandled rejection: ${reason}`);
 });
 
 window.addEventListener("beforeunload", stopAllMedia);
 
 setStatus("Media APIs available");
+logDiagnostic("script loaded");

@@ -19,6 +19,8 @@
 - [x] Frontend build завершён успешно.
 - [x] Tauri build завершён успешно.
 - [x] ICE gathering timeout fix собран.
+- [x] Visible diagnostic log добавлен.
+- [x] Manual offer/answer listeners исправлены.
 - [x] Ручной microphone loopback-тест выполнен.
 - [x] Ручной screen/system-audio loopback-тест выполнен.
 - [ ] Ручной microphone two-computer-тест выполнен.

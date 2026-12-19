@@ -116,6 +116,19 @@ textarea {
   background: #000;
 }
 
+#diagnostic-log {
+  width: min(50rem, 100%);
+  min-height: 12rem;
+  max-height: 24rem;
+  overflow: auto;
+  margin: 1rem auto;
+  padding: 1rem;
+  text-align: left;
+  white-space: pre-wrap;
+  background: #111;
+  color: #eee;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     color: #f6f6f6;

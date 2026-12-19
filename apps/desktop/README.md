@@ -41,3 +41,10 @@ The manual signaling section uses SDP copy/paste:
 
 The offer and answer contain gathered ICE candidates. This experiment does
 not use a signaling server or test reconnection.
+
+## Diagnostic log
+
+The bottom of the window contains a visible diagnostic log. It records script
+loading, button clicks, media status, WebRTC status, window errors and
+unhandled promise rejections. The same entries are written to the WebView
+console.
