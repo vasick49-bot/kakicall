@@ -18,6 +18,8 @@
   grace-period после последнего кандидата.
 - Visible diagnostic log добавлен, но ручная проверка ещё не выполнена.
 - Для скачивания private release другу нужен доступ к GitHub repository.
+- Manual SDP может быть flattened при копировании через messenger; frontend
+  нормализует SDP без переносов строк перед `setRemoteDescription`.
 - Микрофон: в начале WebRTC playback появляются отрывки; после нескольких
   секунд звук стабилизируется, но качество остаётся низким.
 - Системный звук: WebRTC playback содержит сильные артефакты, отрывки и

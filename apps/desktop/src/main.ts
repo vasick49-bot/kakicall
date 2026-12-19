@@ -296,6 +296,31 @@ function attachRemoteStream(peer: RTCPeerConnection): MediaStream {
   return remoteStream;
 }
 
+function normalizeSdp(sdp: string): string {
+  const trimmed = sdp.trim();
+  if (trimmed.includes("\n") || trimmed.includes("\r")) {
+    return trimmed.replace(/\r?\n/g, "\r\n");
+  }
+
+  const parts: string[] = [];
+  let start = 0;
+  const markerPattern = /[a-z]=/g;
+  let match: RegExpExecArray | null;
+  while ((match = markerPattern.exec(trimmed)) !== null) {
+    if (match.index <= start) {
+      continue;
+    }
+    parts.push(trimmed.slice(start, match.index));
+    start = match.index;
+  }
+  parts.push(trimmed.slice(start));
+
+  return parts
+    .map((line) => line.trim())
+    .filter((line) => /^[a-z]=/.test(line))
+    .join("\r\n");
+}
+
 async function createManualOffer(kind: "microphone" | "screen"): Promise<void> {
   stopAllMedia();
   setWebRtcStatus(`Creating ${kind} offer...`);
@@ -349,7 +374,7 @@ async function acceptManualOffer(): Promise<void> {
   setWebRtcStatus("Accepting offer...");
 
   try {
-    const sdp = offerSdpElement?.value.trim();
+    const sdp = normalizeSdp(offerSdpElement?.value ?? "");
     if (!sdp) {
       throw new Error("Paste the remote offer SDP first");
     }
@@ -386,7 +411,7 @@ async function applyManualAnswer(): Promise<void> {
   setWebRtcStatus("Applying answer...");
 
   try {
-    const sdp = answerSdpElement?.value.trim();
+    const sdp = normalizeSdp(answerSdpElement?.value ?? "");
     if (!sdp) {
       throw new Error("Paste the remote answer SDP first");
     }

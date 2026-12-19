@@ -38,6 +38,8 @@
 - Windows: manual SDP signaling ICE gathering fix собран.
 - Windows: visible diagnostic log и исправленные manual listeners собраны.
 - Windows: polished UI build и diagnostic log save test проходят.
+- Windows: flattened SDP normalization собрана.
+- Windows: diagnostic log save uses writable app-data path.
 - Windows: NSIS installer установлен и запущен.
 - Polished UI CI run `50419524829` завершён успешно на Windows и Linux.
 - Diagnostic log CI run `50417132319` завершён успешно на Windows и Linux.

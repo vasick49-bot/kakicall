@@ -13,18 +13,10 @@ fn save_diagnostic_log_to_path(path: &Path, log: &str) -> Result<(), String> {
 }
 
 fn diagnostic_log_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    if cfg!(debug_assertions) {
-        let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
-        let desktop_dir = manifest_dir
-            .parent()
-            .ok_or_else(|| "Desktop directory is unavailable".to_string())?;
-        Ok(desktop_dir.join("kakicall-diagnostic.log"))
-    } else {
-        app.path()
-            .app_data_dir()
-            .map_err(|error| error.to_string())
-            .map(|directory| directory.join("kakicall-diagnostic.log"))
-    }
+    app.path()
+        .app_data_dir()
+        .map_err(|error| error.to_string())
+        .map(|directory| directory.join("kakicall-diagnostic.log"))
 }
 
 #[tauri::command]

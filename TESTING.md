@@ -39,6 +39,8 @@ npm run tauri build -- --debug
 - NSIS installer: silent install завершён, installed app запустился.
 - Windows installer release:
   https://github.com/vasick49-bot/kakicall/releases/tag/v0.1.0-tech
+- Flattened SDP normalization: frontend build завершён успешно.
+- Diagnostic log save path: app-data path используется в debug и release.
 - GitHub Actions run `50419524829` завершён успешно.
 - Polished UI и diagnostic log save test прошли на Windows и Linux.
 - GitHub Actions run `50411887805` завершён успешно.
