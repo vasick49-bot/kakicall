@@ -40,6 +40,7 @@
 - Windows: polished UI build и diagnostic log save test проходят.
 - Windows: flattened SDP normalization собрана.
 - Windows: diagnostic log save uses writable app-data path.
+- SDP fix CI run `50498681789` завершён успешно на Windows и Linux.
 - Windows: NSIS installer установлен и запущен.
 - Polished UI CI run `50419524829` завершён успешно на Windows и Linux.
 - Diagnostic log CI run `50417132319` завершён успешно на Windows и Linux.

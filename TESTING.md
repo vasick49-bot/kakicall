@@ -41,6 +41,8 @@ npm run tauri build -- --debug
   https://github.com/vasick49-bot/kakicall/releases/tag/v0.1.0-tech
 - Flattened SDP normalization: frontend build завершён успешно.
 - Diagnostic log save path: app-data path используется в debug и release.
+- GitHub Actions run `50498681789` завершён успешно.
+- SDP normalization и app-data log path прошли на Windows и Linux.
 - GitHub Actions run `50419524829` завершён успешно.
 - Polished UI и diagnostic log save test прошли на Windows и Linux.
 - GitHub Actions run `50411887805` завершён успешно.
