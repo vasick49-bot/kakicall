@@ -13,6 +13,9 @@
 - WebRTC loopback на Windows работает, но не тестирует connectivity между
   двумя компьютерами или двумя Tauri process.
 - Manual SDP signaling реализован, но двухкомпьютерный тест ещё не выполнен.
+- WebView может выдавать ICE-кандидаты, но не переводить
+  `iceGatheringState` в `complete`; manual signaling использует 2-second
+  grace-period после последнего кандидата.
 - Микрофон: в начале WebRTC playback появляются отрывки; после нескольких
   секунд звук стабилизируется, но качество остаётся низким.
 - Системный звук: WebRTC playback содержит сильные артефакты, отрывки и

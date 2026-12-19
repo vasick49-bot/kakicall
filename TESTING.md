@@ -25,6 +25,8 @@ npm run tauri build -- --debug --no-bundle
 - Tauri desktop build с WebRTC loopback завершён успешно.
 - Frontend build с manual SDP signaling завершён успешно.
 - Tauri desktop build с manual SDP signaling завершён успешно.
+- ICE gathering fix: frontend build и Tauri desktop build завершены успешно.
+- Ручная проверка нового grace-period ещё не выполнена.
 - GitHub Actions run `50411887805` завершён успешно.
 - Manual SDP signaling build прошёл на Windows и Linux.
 - GitHub Actions run `50408726008` завершён успешно.

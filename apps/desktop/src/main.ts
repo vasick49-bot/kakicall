@@ -160,20 +160,43 @@ function waitForPeerConnection(peer: RTCPeerConnection): Promise<void> {
 
 function waitForIceGathering(peer: RTCPeerConnection): Promise<void> {
   return new Promise((resolve, reject) => {
+    let candidateFallbackTimeout: number | undefined;
     const timeout = window.setTimeout(() => {
-      peer.removeEventListener("icegatheringstatechange", checkState);
+      cleanup();
       reject(new Error("ICE gathering timeout"));
     }, 15_000);
 
     const checkState = (): void => {
       if (peer.iceGatheringState === "complete") {
-        window.clearTimeout(timeout);
-        peer.removeEventListener("icegatheringstatechange", checkState);
+        cleanup();
         resolve();
       }
     };
 
+    const onCandidate = (event: RTCPeerConnectionIceEvent): void => {
+      if (!event.candidate) {
+        return;
+      }
+      if (candidateFallbackTimeout !== undefined) {
+        window.clearTimeout(candidateFallbackTimeout);
+      }
+      candidateFallbackTimeout = window.setTimeout(() => {
+        cleanup();
+        resolve();
+      }, 2_000);
+    };
+
+    const cleanup = (): void => {
+      window.clearTimeout(timeout);
+      if (candidateFallbackTimeout !== undefined) {
+        window.clearTimeout(candidateFallbackTimeout);
+      }
+      peer.removeEventListener("icegatheringstatechange", checkState);
+      peer.removeEventListener("icecandidate", onCandidate);
+    };
+
     peer.addEventListener("icegatheringstatechange", checkState);
+    peer.addEventListener("icecandidate", onCandidate);
     checkState();
   });
 }

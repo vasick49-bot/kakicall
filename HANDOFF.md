@@ -32,6 +32,7 @@
 - Windows: media probe frontend и Tauri build проходят.
 - Windows: WebRTC loopback frontend и Tauri build проходят.
 - Windows: manual SDP signaling frontend и Tauri build проходят.
+- Windows: manual SDP signaling ICE gathering fix собран.
 - Two-computer signaling CI run `50411887805` завершён успешно на Windows и Linux.
 - WebRTC loopback CI run `50408726008` завершён успешно на Windows и Linux.
 - Windows: WebRTC microphone loopback подключён и передал remote track.
@@ -55,6 +56,8 @@
 - Tauri 2 shell проверен на Windows и Linux; Windows media probe частично работает.
 - WebRTC loopback ручная проверка выполнена, но качество аудио низкое.
 - Two-computer WebRTC signaling добавлен, но ручная проверка ещё не выполнена.
+- WebView может не завершать ICE gathering; добавлен grace-period после
+  последнего кандидата.
 - Linux hardware media probe ещё не выполнен.
 
 ## Изменённые файлы

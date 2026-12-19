@@ -18,6 +18,7 @@
 - [x] ICE-кандидаты встроены в SDP.
 - [x] Frontend build завершён успешно.
 - [x] Tauri build завершён успешно.
+- [x] ICE gathering timeout fix собран.
 - [x] Ручной microphone loopback-тест выполнен.
 - [x] Ручной screen/system-audio loopback-тест выполнен.
 - [ ] Ручной microphone two-computer-тест выполнен.
