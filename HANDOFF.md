@@ -34,6 +34,7 @@
 - Windows: manual SDP signaling frontend и Tauri build проходят.
 - Windows: manual SDP signaling ICE gathering fix собран.
 - Two-computer signaling CI run `50411887805` завершён успешно на Windows и Linux.
+- ICE gathering fix CI run `50415062282` завершён успешно на Windows и Linux.
 - WebRTC loopback CI run `50408726008` завершён успешно на Windows и Linux.
 - Windows: WebRTC microphone loopback подключён и передал remote track.
   В начале звук был отрывистым; после нескольких секунд стал стабильным,

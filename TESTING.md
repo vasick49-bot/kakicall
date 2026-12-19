@@ -29,6 +29,8 @@ npm run tauri build -- --debug --no-bundle
 - Ручная проверка нового grace-period ещё не выполнена.
 - GitHub Actions run `50411887805` завершён успешно.
 - Manual SDP signaling build прошёл на Windows и Linux.
+- GitHub Actions run `50415062282` завершён успешно.
+- ICE gathering fix build прошёл на Windows и Linux.
 - GitHub Actions run `50408726008` завершён успешно.
 - Tauri WebRTC loopback build прошёл на Windows и Linux.
 - Микрофон: успешно получен live audio track.
@@ -80,4 +82,5 @@ Tauri CI: https://github.com/vasick49-bot/kakicall/actions/runs/50399197132
 Media probe CI: https://github.com/vasick49-bot/kakicall/actions/runs/50403604926
 WebRTC loopback CI: https://github.com/vasick49-bot/kakicall/actions/runs/50408726008
 Two-computer signaling CI: https://github.com/vasick49-bot/kakicall/actions/runs/50411887805
+ICE gathering fix CI: https://github.com/vasick49-bot/kakicall/actions/runs/50415062282
 
