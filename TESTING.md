@@ -28,6 +28,8 @@ npm run tauri build -- --debug --no-bundle
 - ICE gathering fix: frontend build и Tauri desktop build завершены успешно.
 - Ручная проверка нового grace-period ещё не выполнена.
 - Visible diagnostic log: frontend build и Tauri desktop build завершены успешно.
+- GitHub Actions run `50417132319` завершён успешно.
+- Visible diagnostic log build прошёл на Windows и Linux.
 - Manual offer/answer listeners перенесены из nested callback.
 - Ручная проверка diagnostic log ещё не выполнена.
 - GitHub Actions run `50411887805` завершён успешно.
@@ -86,4 +88,5 @@ Media probe CI: https://github.com/vasick49-bot/kakicall/actions/runs/5040360492
 WebRTC loopback CI: https://github.com/vasick49-bot/kakicall/actions/runs/50408726008
 Two-computer signaling CI: https://github.com/vasick49-bot/kakicall/actions/runs/50411887805
 ICE gathering fix CI: https://github.com/vasick49-bot/kakicall/actions/runs/50415062282
+Diagnostic log CI: https://github.com/vasick49-bot/kakicall/actions/runs/50417132319
 

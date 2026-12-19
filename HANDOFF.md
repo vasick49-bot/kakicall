@@ -34,6 +34,7 @@
 - Windows: manual SDP signaling frontend и Tauri build проходят.
 - Windows: manual SDP signaling ICE gathering fix собран.
 - Windows: visible diagnostic log и исправленные manual listeners собраны.
+- Diagnostic log CI run `50417132319` завершён успешно на Windows и Linux.
 - Two-computer signaling CI run `50411887805` завершён успешно на Windows и Linux.
 - ICE gathering fix CI run `50415062282` завершён успешно на Windows и Linux.
 - WebRTC loopback CI run `50408726008` завершён успешно на Windows и Linux.
